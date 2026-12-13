@@ -3,11 +3,11 @@ package cl.duoc.umitashouse.model;
 import java.time.LocalDate;
 
 public abstract class Caballo_Retirado {
-    String nombre;
-    int edad;
-    int peso;
-    LocalDate fecha_ingreso;
-    String estado_salud;
+    protected String nombre;
+    protected int edad;
+    protected int peso;
+    protected LocalDate fecha_ingreso;
+    protected String estado_salud;
 
     public Caballo_Retirado() {
     }
