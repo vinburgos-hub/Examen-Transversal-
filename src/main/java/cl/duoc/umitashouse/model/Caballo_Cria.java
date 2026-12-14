@@ -48,6 +48,7 @@ public class Caballo_Cria extends Caballo_Retirado {
                 ", peso=" + peso +
                 ", fecha_ingreso=" + fecha_ingreso +
                 ", estado_salud='" + estado_salud + '\'' +
+
                 '}';
     }
 
