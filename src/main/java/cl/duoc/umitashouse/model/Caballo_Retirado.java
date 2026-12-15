@@ -2,7 +2,7 @@ package cl.duoc.umitashouse.model;
 
 import java.time.LocalDate;
 
-public abstract class Caballo_Retirado {
+public abstract class Caballo_Retirado implements ICaballo{
     protected String nombre;
     protected int edad;
     protected int peso;
@@ -70,4 +70,16 @@ public abstract class Caballo_Retirado {
                 ", estado_salud='" + estado_salud + '\'' +
                 '}';
     }
+
+    @Override
+    public String registrarControlVeterinario(int nuevoPeso, String vacunasDesparasitacion, boolean aptoParaRutina) {
+        if (nuevoPeso <= 0) {
+            throw new IllegalArgumentException("El nuevo peso debe ser mayor a 0.");
+        }
+        this.peso = nuevoPeso;
+        String evaluacion = aptoParaRutina ? "Apto para rutina" : "Requiere reposo";
+        this.estado_salud = "Control: " + vacunasDesparasitacion + " (" + evaluacion + ")";
+        return "Control registrado para " + this.nombre + " -> " + this.estado_salud;
+    }
+
 }

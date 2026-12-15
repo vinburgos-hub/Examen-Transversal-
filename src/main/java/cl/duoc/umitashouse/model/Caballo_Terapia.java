@@ -12,7 +12,7 @@ public class Caballo_Terapia extends Caballo_Retirado{
 
     public Caballo_Terapia(String nombre, int edad, int peso, LocalDate fecha_ingreso, String estado_salud, String nivel_docilidad, int horas_max_ses_diaria) {
         super(nombre, edad, peso, fecha_ingreso, estado_salud);
-        Nivel_docilidad = nivel_docilidad;
+        setNivel_docilidad(nivel_docilidad);
         setHoras_max_ses_diaria(horas_max_ses_diaria);
     }
 
@@ -21,6 +21,9 @@ public class Caballo_Terapia extends Caballo_Retirado{
     }
 
     public void setNivel_docilidad(String nivel_docilidad) {
+        if (!nivel_docilidad.equals("Alto") && !nivel_docilidad.equals("Muy Alto")) {
+            throw new IllegalArgumentException("Docilidad inválida (Alto / Muy Alto).");
+        }
         Nivel_docilidad = nivel_docilidad;
     }
 
@@ -47,4 +50,10 @@ public class Caballo_Terapia extends Caballo_Retirado{
                 ", estado_salud='" + estado_salud + '\'' +
                 '}';
     }
+
+    @Override
+    public double calcularCostoMensual() {
+        return TARIFA_BASE - (15000.0 * horas_max_ses_diaria);
+    }
+
 }

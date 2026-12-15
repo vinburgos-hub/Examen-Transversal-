@@ -1,7 +1,43 @@
 package cl.duoc.umitashouse.model;
 
-public class Caballo_Retiro_Pasivo {
+import java.time.LocalDate;
 
+public class Caballo_Retiro_Pasivo extends Caballo_Retirado{
+    private String nivelMovilidad;
+    private boolean requiereMedicacion;
 
+    public Caballo_Retiro_Pasivo() {
+    }
 
+    public Caballo_Retiro_Pasivo(String nombre, int edad, int peso, LocalDate fecha_ingreso, String estado_salud, String nivelMovilidad, boolean requiereMedicacion) {
+        super(nombre, edad, peso, fecha_ingreso, estado_salud);
+        this.nivelMovilidad = nivelMovilidad;
+        setNivelMovilidad(nivelMovilidad);
+    }
+
+    public String getNivelMovilidad() {
+        return nivelMovilidad;
+    }
+
+    public void setNivelMovilidad(String nivelMovilidad) {
+        if (!nivelMovilidad.equals("Normal") && !nivelMovilidad.equals("Asistida") && !nivelMovilidad.equals("Reducida")) {
+            throw new IllegalArgumentException("Movilidad inválida (Normal / Asistida / Reducida).");
+        }
+        this.nivelMovilidad = nivelMovilidad;
+    }
+
+    public boolean isRequiereMedicacion() {
+        return requiereMedicacion;
+    }
+
+    public void setRequiereMedicacion(boolean requiereMedicacion) {
+        this.requiereMedicacion = requiereMedicacion;
+    }
+
+    @Override
+    public double calcularCostoMensual() {
+        double recargoMed = requiereMedicacion ? 80000.0 : 0.0;
+        double recargoMov = nivelMovilidad.equals("Reducida") ? 40000.0 : 0.0;
+        return TARIFA_BASE + recargoMed + recargoMov;
+    }
 }
