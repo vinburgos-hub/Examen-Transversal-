@@ -6,33 +6,60 @@ import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 
 public class CaballoController {
-    public ImageView imagenCaballo;
-    public ComboBox cbTipo;
-    public ComboBox cbDocilidad;
-    public ComboBox cbHoras;
-    public TextField txtId;
-    public TextField txtNombre;
-    public TextField txtEdad;
-    public TextField txtPeso;
-    public DatePicker dpIngreso;
-    public TextField txtSalud;
-    public ComboBox cbCuidador;
-    public TableView tablaCaballos;
-    public TableColumn colId;
-    public TableColumn colNombre;
-    public TableColumn colTipo;
-    public TableColumn colCosto;
-    public TextField txtRut;
-    public TextField txtNombreCuidador;
-    public TextField txtTelefono;
-    public ComboBox cbEspecialidad;
-    public ComboBox cbTurno;
-    public TableView tablaCuidadores;
-    public TableColumn colRut;
-    public TableColumn colNombreCuidador;
-    public TableColumn colTelefono;
-    public TableColumn colEspecialidad;
-    public TableColumn colTurno;
+    @FXML
+    private ImageView imagenCaballo;
+    @FXML
+    private ComboBox cbTipo;
+    @FXML
+    private ComboBox cbDocilidad;
+    @FXML
+    private ComboBox cbHoras;
+    @FXML
+    private TextField txtId;
+    @FXML
+    private TextField txtNombre;
+    @FXML
+    private TextField txtEdad;
+    @FXML
+    private TextField txtPeso;
+    @FXML
+    private DatePicker dpIngreso;
+    @FXML
+    private TextField txtSalud;
+    @FXML
+    private ComboBox cbCuidador;
+    @FXML
+    private TableView tablaCaballos;
+    @FXML
+    private TableColumn colId;
+    @FXML
+    private TableColumn colNombre;
+    @FXML
+    private TableColumn colTipo;
+    @FXML
+    private TableColumn colCosto;
+    @FXML
+    private TextField txtRut;
+    @FXML
+    private TextField txtNombreCuidador;
+    @FXML
+    private TextField txtTelefono;
+    @FXML
+    private ComboBox cbEspecialidad;
+    @FXML
+    private ComboBox cbTurno;
+    @FXML
+    private TableView tablaCuidadores;
+    @FXML
+    private TableColumn colRut;
+    @FXML
+    private TableColumn colNombreCuidador;
+    @FXML
+    private TableColumn colTelefono;
+    @FXML
+    private TableColumn colEspecialidad;
+    @FXML
+    private TableColumn colTurno;
     @FXML
     private Label welcomeText;
 
