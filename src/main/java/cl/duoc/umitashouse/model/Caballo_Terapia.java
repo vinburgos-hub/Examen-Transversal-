@@ -7,6 +7,9 @@ public class Caballo_Terapia extends Caballo_Retirado{
     protected String Nivel_docilidad;
     protected int horas_max_ses_diaria;
 
+    @Override
+    public String getTipo() { return "TERAPIA"; }
+
     public Caballo_Terapia() {
     }
 
@@ -38,7 +41,7 @@ public class Caballo_Terapia extends Caballo_Retirado{
         this.horas_max_ses_diaria = horas_max_ses_diaria;
     }
 
-@Override
+    @Override
     public String toString() {
         return "Caballo_Terapia{" +
                 "Nivel_docilidad='" + Nivel_docilidad + '\'' +

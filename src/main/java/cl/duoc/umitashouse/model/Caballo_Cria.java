@@ -7,6 +7,9 @@ public class Caballo_Cria extends Caballo_Retirado {
     protected String pedigriCertificado;  // Lista: Grado 1, Grado 2, Nacional
     protected int numeroCriasRegistradas;
 
+    @Override
+    public String getTipo() { return "CRIA"; }
+
     public Caballo_Cria() {
     }
 

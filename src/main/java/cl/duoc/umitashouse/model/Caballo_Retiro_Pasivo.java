@@ -6,13 +6,16 @@ public class Caballo_Retiro_Pasivo extends Caballo_Retirado{
     private String nivelMovilidad;
     private boolean requiereMedicacion;
 
+    @Override
+    public String getTipo() { return "RETIRO_PASIVO"; }
+
     public Caballo_Retiro_Pasivo() {
     }
 
     public Caballo_Retiro_Pasivo(String id,String nombre, int edad, double peso, LocalDate fecha_ingreso, String estado_salud, String nivelMovilidad, boolean requiereMedicacion) {
         super(id, nombre, edad, peso, fecha_ingreso, estado_salud);
-        this.nivelMovilidad = nivelMovilidad;
         setNivelMovilidad(nivelMovilidad);
+        setRequiereMedicacion(requiereMedicacion);
     }
 
     public String getNivelMovilidad() {

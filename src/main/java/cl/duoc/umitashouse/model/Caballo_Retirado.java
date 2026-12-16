@@ -10,6 +10,21 @@ public abstract class Caballo_Retirado implements ICaballo{
     protected LocalDate fecha_ingreso;
     protected String estado_salud;
 
+    private Cuidador cuidador;
+    private String estado = "En cuarentena";
+
+    public Cuidador getCuidador() { return cuidador; }
+    public void setCuidador(Cuidador cuidador) { this.cuidador = cuidador; }
+
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+
+    public abstract String getTipo();
+
+    public double getCostoMensual() {
+        return calcularCostoMensual();
+    }
+
     public Caballo_Retirado() {
     }
 
@@ -50,7 +65,7 @@ public abstract class Caballo_Retirado implements ICaballo{
         return peso;
     }
 
-    public void setPeso(int peso) {
+    public void setPeso(double peso) {
         this.peso = peso;
     }
 
