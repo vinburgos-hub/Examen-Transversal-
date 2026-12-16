@@ -1,9 +1,11 @@
 package cl.duoc.umitashouse.controller;
 
 import cl.duoc.umitashouse.model.Caballo_Retirado;
+import cl.duoc.umitashouse.model.Cuidador;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 
 public class CaballoController {

@@ -69,7 +69,7 @@
                                         <ComboBox fx:id="cbCuidador" maxWidth="Infinity" promptText="Cuidador asignado" />
                                         <HBox spacing="8">
                                             <Button onAction="#guardarCaballo" style="-fx-background-color: #b83d72; -fx-text-fill: white; -fx-background-radius: 20;" text="Guardar" />
-                                            <Button onAction="#actualizarCaballo" style="-fx-background-color: #137a2b; -fx-text-fill: white; -fx-background-radius: 20;" text="Actualizar" />
+                                            <Button onAction="#actualizarCaballo" style="-fx-background-color: #179a37; -fx-text-fill: white; -fx-background-radius: 20;" text="Actualizar" />
                                             <Button onAction="#eliminarCaballo" style="-fx-background-color: #137a2b; -fx-text-fill: white; -fx-background-radius: 20;" text="Eliminar" />
                                         </HBox>
                                     </VBox>
