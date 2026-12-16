@@ -67,7 +67,7 @@ public class CaballoController {
     public void initialize(){
         cargarTablas();
         cbTipo.getItems().addAll("Cria", "Retiro Pasivo, Terapia");
-
+        cbTipo.getItems().addAll("Cria", "Retiro Pasivo, Terapia");
 
     }
 

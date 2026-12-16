@@ -6,7 +6,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane fx:controller="cl.duoc.umitashouse.controller.CaballoController" style="-fx-background-color: #fceaf1; -fx-font-size: 14px;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane style="-fx-background-color: #fceaf1; -fx-font-size: 14px;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.umitashouse.controller.CaballoController">
     <top>
         <HBox alignment="CENTER_LEFT" style="-fx-background-color: #f9d0e0; -fx-padding: 12 24;">
             <VBox>
