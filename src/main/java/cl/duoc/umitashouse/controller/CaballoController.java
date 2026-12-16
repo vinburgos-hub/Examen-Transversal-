@@ -1,14 +1,10 @@
 package cl.duoc.umitashouse.controller;
 
 import cl.duoc.umitashouse.model.Caballo_Retirado;
-import cl.duoc.umitashouse.model.Cuidador;
-import cl.duoc.umitashouse.repository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
-
-import java.time.LocalDate;
 
 public class CaballoController {
 
@@ -69,11 +65,41 @@ public class CaballoController {
     private TableColumn<Cuidador, String> colTurno;
 
     @FXML
-    public void initialize(){
-        cargarTablas();
-        cbTipo.getItems().addAll("Cria", "Retiro Pasivo, Terapia");
+    public void initialize() {
+        cbTipo.getItems().addAll("Caballo de Terapia", "Caballo de Cría", "Caballo de Retiro Pasivo");
         cbDocilidad.getItems().addAll("Alto", "Muy Alto");
+        cbHoras.getItems().addAll(1, 2, 3, 4);
+        cbEspecialidad.getItems().addAll("Veterinaria", "Rehabilitación", "Manejo general");
+        cbTurno.getItems().addAll("Mañana", "Tarde", "Noche");
 
+        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colCosto.setCellValueFactory(new PropertyValueFactory<>("costoMensual"));
+
+        colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
+        colNombreCuidador.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
+        colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        colEspecialidad.setCellValueFactory(new PropertyValueFactory<>("especialidad"));
+        colTurno.setCellValueFactory(new PropertyValueFactory<>("turno"));
+
+        cbDocilidad.setDisable(true);
+        cbHoras.setDisable(true);
+
+        cbTipo.setOnAction(evento -> {
+            String tipo = cbTipo.getValue();
+            if ("Caballo de Terapia".equals(tipo)) {
+                cbDocilidad.setDisable(false);
+                cbHoras.setDisable(false);
+            } else {
+                cbDocilidad.setDisable(true);
+                cbHoras.setDisable(true);
+                cbDocilidad.setValue(null);
+                cbHoras.setValue(null);
+            }
+        });
+
+        cargarTablas();
     }
 
     public void cargarTablas() {
