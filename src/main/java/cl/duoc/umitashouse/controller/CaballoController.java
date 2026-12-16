@@ -89,8 +89,8 @@ public class CaballoController {
                 case "Caballo de Cría" -> "CRI";
                 default -> "PAS";
             }
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        } catch (Exception ex) {
+            mostrarmensaje("Selecciona el tipo de caballo.");
         }
     }
 
