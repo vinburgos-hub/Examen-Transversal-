@@ -8,6 +8,7 @@ import javafx.scene.image.ImageView;
 
 public class CaballoController {
 
+    public Label mensaje;
     @FXML
     private ImageView imagenCaballo;
     @FXML
@@ -74,8 +75,20 @@ public class CaballoController {
     public void cargarTablas() {
     }
 
+    @FXML
     public void guardarCaballo(ActionEvent actionEvent) {
-    }
+        try {
+            // 1. Tipo y prefijo del ID
+            String tipo = cbTipo.getValue();
+            if (tipo == null) {
+                mostrarmensaje("Selecciona el tipo de caballo.");
+                return;
+            }
+            String prefijo = switch (tipo) {
+                case "Caballo de Terapia" -> "TER";
+                case "Caballo de Cría" -> "CRI";
+                default -> "PAS";
+            };
 
     public void actualizarCaballo(ActionEvent actionEvent) {
     }

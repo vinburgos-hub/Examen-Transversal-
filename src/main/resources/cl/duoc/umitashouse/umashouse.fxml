@@ -18,6 +18,7 @@
                     <Image url="@caballo.jpg" />
                 </image>
             </ImageView>
+         <Label fx:id="mensaje" prefHeight="20.0" prefWidth="399.0" text="-" />
             <Region HBox.hgrow="ALWAYS" />
         </HBox>
     </top>
