@@ -14,16 +14,32 @@ public abstract class Caballo_Retirado implements ICaballo{
     private String estado = "En cuarentena";
 
     public Cuidador getCuidador() { return cuidador; }
-    public void setCuidador(Cuidador cuidador) { this.cuidador = cuidador; }
+
+    public void setCuidador(Cuidador nuevoCuidador) {
+        if (this.cuidador == nuevoCuidador) {
+            return;
+        }
+        if (this.cuidador != null) {
+            this.cuidador.removerCaballo(this);
+        }
+        this.cuidador = nuevoCuidador;
+        if (this.cuidador != null) {
+            this.cuidador.agregarCaballo(this);
+        }
+    }
+
+    public double getCostoMensual() {
+        double costoBase = calcularCostoMensual();
+        if (cuidador != null && cuidador.getCantidadCaballos() >= 3) {
+            return costoBase * 0.90; // Descuento del 10 %
+        }
+        return costoBase;
+    }
 
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
 
     public abstract String getTipo();
-
-    public double getCostoMensual() {
-        return calcularCostoMensual();
-    }
 
     public Caballo_Retirado() {
     }
@@ -95,6 +111,8 @@ public abstract class Caballo_Retirado implements ICaballo{
                 ", estado_salud='" + estado_salud + '\'' +
                 '}';
     }
+
+
 
     @Override
     public String registrarControlVeterinario(int nuevoPeso, String vacunasDesparasitacion, boolean aptoParaRutina) {
