@@ -244,7 +244,6 @@ public class CaballoController {
     public void guardarCuidador() {
     }
 
-
     @FXML
     public void actualizarCuidador() {
     }
