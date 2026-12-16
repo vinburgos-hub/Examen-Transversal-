@@ -1,0 +1,32 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #fff9f6;
+    -fx-accent: #326653;
+}
+.cabecera { -fx-background-color: #f9dce5; -fx-padding: 12 22; }
+.titulo, .subtitulo {
+    -fx-font-family: Georgia;
+    -fx-font-size: 29px;
+    -fx-text-fill: #76304c;
+}
+.subtitulo { -fx-font-size: 21px; }
+.panel { -fx-padding: 14; }
+.scroll-pane { -fx-background-color: transparent; -fx-padding: 0 14 0 0; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.ficha { -fx-padding: 16; -fx-background-color: #e4efe6; -fx-background-radius: 12; }
+.button, .eliminar, .limpiar {
+    -fx-background-radius: 7;
+    -fx-background-color: #326653;
+    -fx-text-fill: white;
+    -fx-padding: 7 10;
+    -fx-cursor: hand;
+}
+.eliminar { -fx-background-color: #973859; }
+.limpiar { -fx-background-color: white; -fx-text-fill: #285344; }
+.button:hover, .eliminar:hover, .limpiar:hover { -fx-opacity: 0.85; }
+.table-view { -fx-fixed-cell-size: 34; }
+.table-row-cell:filled:selected { -fx-background-color: #326653; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: #f9dce5; }
+.tab { -fx-padding: 6 20; -fx-background-color: #f9dce5; }
+.tab:selected { -fx-background-color: #fff9f6; }

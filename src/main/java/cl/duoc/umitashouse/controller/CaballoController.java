@@ -220,7 +220,7 @@ public class CaballoController {
 
             c.setNombre(txtNombre.getText());
             c.setEdad(edad);
-            c.setPeso(peso);
+            c.setPeso((int) peso);
             c.setFechaIngreso(dpIngreso.getValue());
             c.setSalud(txtSalud.getText());
             c.setCuidador(cuidador);
