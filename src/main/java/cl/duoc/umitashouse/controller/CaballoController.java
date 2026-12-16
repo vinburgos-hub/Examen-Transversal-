@@ -78,7 +78,7 @@ public class CaballoController {
     @FXML
     public void guardarCaballo(ActionEvent actionEvent) {
         try {
-            // 1. Tipo y prefijo del ID
+
             String tipo = cbTipo.getValue();
             if (tipo == null) {
                 mostrarmensaje("Selecciona el tipo de caballo.");
@@ -88,20 +88,29 @@ public class CaballoController {
                 case "Caballo de Terapia" -> "TER";
                 case "Caballo de Cría" -> "CRI";
                 default -> "PAS";
-            };
-
-    public void actualizarCaballo(ActionEvent actionEvent) {
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    public void eliminarCaballo(ActionEvent actionEvent) {
+    @FXML
+    public void actualizarCaballo() {
     }
 
-    public void guardarCuidador(ActionEvent actionEvent) {
+    @FXML
+    public void eliminarCaballo() {
     }
 
-    public void actualizarCuidador(ActionEvent actionEvent) {
+    @FXML
+    public void guardarCuidador() {
     }
 
-    public void eliminarCuidador(ActionEvent actionEvent) {
+    @FXML
+    public void actualizarCuidador() {
+    }
+
+    @FXML
+    public void eliminarCuidador() {
     }
 }
