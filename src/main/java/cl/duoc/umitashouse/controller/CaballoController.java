@@ -169,7 +169,7 @@ public class CaballoController {
             c.setEstado("En cuarentena");
             c.setCuidador(cuidador);
             repository.guardar(c);
-            tablaCaballos.getItems().setAll(repository.listar());
+            tablaCaballos.getItems().setAll(git purepository.listar());
             limpiarFormulario();
 
         } catch (NumberFormatException ex) {
