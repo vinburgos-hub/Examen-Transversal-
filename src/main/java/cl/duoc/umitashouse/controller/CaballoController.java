@@ -65,23 +65,9 @@ public class CaballoController {
     @FXML
     public void initialize(){
         cargarTablas();
-        cbTipo.getItems().addAll("PASAJEROS", "CARGA");
-        vboxPasajeros.setDisable(true);
-        vboxCarga.setDisable(true);
-        comboBoxTipo.setOnAction(event -> {
-            String tipo = comboBoxTipo.getValue();
-            vboxPasajeros.setDisable(true);
-            vboxCarga.setDisable(true);
-            textFieldCantidadPasajeros.clear();
-            checkBoxServicioPremium.setSelected(false);
-            textFieldPesoCargaKg.clear();
-            checkBoxCargaFragil.setSelected(false);
-            if ("PASAJEROS".equals(tipo)) {
-                vboxPasajeros.setDisable(false);
-            } else if ("CARGA".equals(tipo)) {
-                vboxCarga.setDisable(false);
-            }
-        });
+        cbTipo.getItems().addAll("Cria", "Retiro Pasivo, Terapia");
+
+
     }
 
     public void cargarTablas() {
