@@ -10,8 +10,8 @@ public class Caballo_Cria extends Caballo_Retirado {
     public Caballo_Cria() {
     }
 
-    public Caballo_Cria(String nombre, int edad, int peso, LocalDate fecha_ingreso, String estado_salud, String pedigriCertificado, int numeroCriasRegistradas) {
-        super(nombre, edad, peso, fecha_ingreso, estado_salud);
+    public Caballo_Cria(String id,String nombre, int edad, double peso, LocalDate fecha_ingreso, String estado_salud, String pedigriCertificado, int numeroCriasRegistradas) {
+        super(id, nombre, edad, peso, fecha_ingreso, estado_salud);
         setPedigriCertificado(pedigriCertificado);
         setNumeroCriasRegistradas(numeroCriasRegistradas);
     }

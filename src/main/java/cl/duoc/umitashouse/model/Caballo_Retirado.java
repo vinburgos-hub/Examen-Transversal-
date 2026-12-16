@@ -3,21 +3,31 @@ package cl.duoc.umitashouse.model;
 import java.time.LocalDate;
 
 public abstract class Caballo_Retirado implements ICaballo{
+    protected String id;
     protected String nombre;
     protected int edad;
-    protected int peso;
+    protected double peso;
     protected LocalDate fecha_ingreso;
     protected String estado_salud;
 
     public Caballo_Retirado() {
     }
 
-    public Caballo_Retirado(String nombre, int edad, int peso, LocalDate fecha_ingreso, String estado_salud) {
+    public Caballo_Retirado(String id,String nombre, int edad, double peso, LocalDate fecha_ingreso, String estado_salud) {
+        this.id = id;
         this.nombre = nombre;
         this.edad = edad;
         this.peso = peso;
         this.fecha_ingreso = fecha_ingreso;
         this.estado_salud = estado_salud;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getNombre() {
@@ -36,7 +46,7 @@ public abstract class Caballo_Retirado implements ICaballo{
         this.edad = edad;
     }
 
-    public int getPeso() {
+    public double getPeso() {
         return peso;
     }
 
