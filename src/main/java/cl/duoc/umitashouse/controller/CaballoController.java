@@ -78,21 +78,75 @@ public class CaballoController {
     @FXML
     public void guardarCaballo(ActionEvent actionEvent) {
         try {
-
-            String tipo = cbTipo.getValue();
-            if (tipo == null) {
-                mostrarmensaje("Selecciona el tipo de caballo.");
+            if (cbTipo.getValue() == null) {
+                mostrarMensaje("Debe seleccionar el tipo de caballo");
                 return;
             }
-            String prefijo = switch (tipo) {
-                case "Caballo de Terapia" -> "TER";
-                case "Caballo de Cría" -> "CRI";
-                default -> "PAS";
+            if (cbCuidador.getValue() == null) {
+                mostrarMensaje("Debe seleccionar un cuidador");
+                return;
             }
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+            if (dpIngreso.getValue() == null) {
+                mostrarMensaje("Debe seleccionar la fecha de ingreso");
+                return;
+            }
+            if (txtNombre.getText().isEmpty() || txtSalud.getText().isEmpty()) {
+                mostrarMensaje("Debe ingresar el nombre y el estado de salud");
+                return;
+            }
+
+            String id = txtId.getText();
+            String nombre = txtNombre.getText();
+            int edad = Integer.parseInt(txtEdad.getText());
+            double peso = Double.parseDouble(txtPeso.getText());
+            LocalDate ingreso = dpIngreso.getValue();
+            String salud = txtSalud.getText();
+            String tipo = cbTipo.getValue();
+            Cuidador cuidador = cbCuidador.getValue();
+
+            if (edad < 0 || peso <= 0) {
+                mostrarMensaje("La edad y el peso deben ser mayores a cero");
+                return;
+            }
+            if (repository.contarPorCuidador(cuidador.getRut()) >= 4) {
+                mostrarMensaje("Ese cuidador ya tiene 4 caballos");
+                return;
+            }
+
+            Caballo_Retirado c;
+            if (tipo.equals("Caballo de Terapia")) {
+                if (!id.startsWith("CAB-TER-") || id.length() != 12) {
+                    mostrarMensaje("El ID debe ser como CAB-TER-0014");
+                    return;
+                }
+                if (repository.contarPorTipo("TER") >= 15) {
+                    mostrarMensaje("No hay cupo para caballos de terapia");
+                    return;
+                }
+                if (cbDocilidad.getValue() == null || cbHoras.getValue() == null) {
+                    mostrarMensaje("Debe ingresar la docilidad y las horas");
+                    return;
+                }
+                c = new Caballo_Terapia(id, nombre, edad, peso, ingreso, salud,
+                        cbDocilidad.getValue(), cbHoras.getValue());
+            } else {
+                mostrarMensaje("Los campos de este tipo aún no están en la pantalla");
+                return;
+            }
+
+            c.setEstado("En cuarentena");
+            c.setCuidador(cuidador);
+            repository.guardar(c);
+            tablaCaballos.getItems().setAll(repository.listar());
+            limpiarFormulario();
+
+        } catch (NumberFormatException ex) {
+            mostrarMensaje("Debe ingresar números válidos en edad y peso");
+        } catch (Exception ex) {
+            mostrarMensaje(ex.getMessage());
         }
     }
+
 
     @FXML
     public void actualizarCaballo() {
@@ -112,5 +166,11 @@ public class CaballoController {
 
     @FXML
     public void eliminarCuidador() {
+    }
+
+    private void mostrarMensaje(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.WARNING);
+        alerta.setContentText(mensaje);
+        alerta.show();
     }
 }
