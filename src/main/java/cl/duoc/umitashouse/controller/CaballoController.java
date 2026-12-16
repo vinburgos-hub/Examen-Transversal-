@@ -7,6 +7,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 
 public class CaballoController {
+
     @FXML
     private ImageView imagenCaballo;
     @FXML
