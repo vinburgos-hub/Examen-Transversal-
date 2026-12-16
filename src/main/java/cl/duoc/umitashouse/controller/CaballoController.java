@@ -6,6 +6,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 
+import java.time.LocalDate;
+
 public class CaballoController {
 
     public Label mensaje;
