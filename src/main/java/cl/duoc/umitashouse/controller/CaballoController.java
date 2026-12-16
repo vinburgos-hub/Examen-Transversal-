@@ -1,6 +1,8 @@
 package cl.duoc.umitashouse.controller;
 
 import cl.duoc.umitashouse.model.Caballo_Retirado;
+import cl.duoc.umitashouse.model.Cuidador;
+import cl.duoc.umitashouse.repository;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -70,7 +72,7 @@ public class CaballoController {
     public void initialize(){
         cargarTablas();
         cbTipo.getItems().addAll("Cria", "Retiro Pasivo, Terapia");
-        cbTipo.getItems().addAll("Cria", "Retiro Pasivo, Terapia");
+        cbDocilidad.getItems().addAll("Alto", "Muy Alto");
 
     }
 
