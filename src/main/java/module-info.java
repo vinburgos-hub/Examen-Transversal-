@@ -7,5 +7,7 @@ module cl.duoc.umitashouse {
     requires java.sql;
 
     opens cl.duoc.umitashouse to javafx.fxml;
+    opens cl.duoc.umitashouse.controller to javafx.fxml;
+    opens cl.duoc.umitashouse.model to javafx.base;
     exports cl.duoc.umitashouse;
 }
