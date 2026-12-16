@@ -6,7 +6,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane style="-fx-background-color: #fceaf1; -fx-font-size: 14px;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane style="-fx-background-color: #fceaf1; -fx-font-size: 14px;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.umitashouse.controller.CaballoController">
     <top>
         <HBox alignment="CENTER_LEFT" style="-fx-background-color: #f9d0e0; -fx-padding: 12 24;">
             <VBox>
@@ -18,67 +18,139 @@
                     <Image url="@caballo.jpg" />
                 </image>
             </ImageView>
+         <Label fx:id="mensaje" prefHeight="20.0" prefWidth="399.0" text="-" />
             <Region HBox.hgrow="ALWAYS" />
         </HBox>
     </top>
-    <left>
-        <ScrollPane fitToWidth="true" prefWidth="330" style="-fx-background: #fceaf1; -fx-background-color: transparent; -fx-padding: 12;">
-            <VBox spacing="8" style="-fx-background-color: #4ccd4c; -fx-background-radius: 18; -fx-padding: 16;">
-                <Label style="-fx-font-family: 'Gabriola'; -fx-font-size: 30px;" text="Nuevo caballo" />
-                <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Tipo de caballo retirado">
-                    <items>
-                        <FXCollections fx:factory="observableArrayList">
-                            <String fx:value="Caballo de Terapia" />
-                            <String fx:value="Caballo de Cría" />
-                            <String fx:value="Caballo de Retiro Pasivo" />
-                        </FXCollections>
-                    </items>
-                </ComboBox>
-                <ComboBox fx:id="cbDocilidad" maxWidth="Infinity" promptText="Docilidad (terapia)">
-                    <items>
-                        <FXCollections fx:factory="observableArrayList">
-                            <String fx:value="Alto" />
-                            <String fx:value="Muy Alto" />
-                        </FXCollections>
-                    </items>
-                </ComboBox>
-                <ComboBox fx:id="cbHoras" maxWidth="Infinity" promptText="Horas de sesión (terapia)">
-                    <items>
-                        <FXCollections fx:factory="observableArrayList">
-                            <Integer fx:value="1" />
-                            <Integer fx:value="2" />
-                            <Integer fx:value="3" />
-                            <Integer fx:value="4" />
-                        </FXCollections>
-                    </items>
-                </ComboBox>
-                <TextField fx:id="txtId" promptText="ID (CAB-TER-0014)" />
-                <TextField fx:id="txtNombre" promptText="Nombre" />
-                <TextField fx:id="txtEdad" promptText="Edad" />
-                <TextField fx:id="txtPeso" promptText="Peso (kg)" />
-                <DatePicker fx:id="dpIngreso" maxWidth="Infinity" promptText="Fecha de ingreso" />
-                <TextField fx:id="txtSalud" promptText="Estado de salud" />
-                <HBox spacing="8">
-                    <Button style="-fx-background-color: #b83d72; -fx-text-fill: white; -fx-background-radius: 20;" text="Guardar" />
-                    <Button style="-fx-background-color: #137a2b; -fx-text-fill: white; -fx-background-radius: 20;" text="Actualizar" />
-                    <Button style="-fx-background-color: #137a2b; -fx-text-fill: white; -fx-background-radius: 20;" text="Eliminar" />
-                </HBox>
-            </VBox>
-        </ScrollPane>
-    </left>
     <center>
-        <StackPane style="-fx-padding: 12 12 12 0;">
-            <TableView fx:id="tablaCaballos" style="-fx-base: #4ccd4c; -fx-accent: #b83d72;">
-                <columns>
-                    <TableColumn prefWidth="140" text="ID" />
-                    <TableColumn prefWidth="150" text="Nombre" />
-                    <TableColumn prefWidth="140" text="Tipo" />
-                    <TableColumn prefWidth="140" text="Costo mensual" />
-                </columns>
-                <placeholder>
-                    <Label text="Aún no hay caballos" />
-                </placeholder>
-            </TableView>
-        </StackPane>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+
+                <Tab text="Caballos">
+                    <content>
+                        <BorderPane style="-fx-background-color: #fceaf1;">
+                            <left>
+                                <ScrollPane fitToWidth="true" prefWidth="330" style="-fx-background: #fceaf1; -fx-background-color: transparent; -fx-padding: 12;">
+                                    <VBox spacing="8" style="-fx-background-color: #4ccd4c; -fx-background-radius: 18; -fx-padding: 16;">
+                                        <Label style="-fx-font-family: 'Gabriola'; -fx-font-size: 30px;" text="Nuevo caballo" />
+                                        <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Tipo de caballo retirado">
+                                            <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                    <String fx:value="Caballo de Terapia" />
+                                                    <String fx:value="Caballo de Cría" />
+                                                    <String fx:value="Caballo de Retiro Pasivo" />
+                                                </FXCollections>
+                                            </items>
+                                        </ComboBox>
+                                        <ComboBox fx:id="cbDocilidad" maxWidth="Infinity" promptText="Docilidad (terapia)">
+                                            <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                    <String fx:value="Alto" />
+                                                    <String fx:value="Muy Alto" />
+                                                </FXCollections>
+                                            </items>
+                                        </ComboBox>
+                                        <ComboBox fx:id="cbHoras" maxWidth="Infinity" promptText="Horas de sesión (terapia)">
+                                            <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                    <Integer fx:value="1" />
+                                                    <Integer fx:value="2" />
+                                                    <Integer fx:value="3" />
+                                                    <Integer fx:value="4" />
+                                                </FXCollections>
+                                            </items>
+                                        </ComboBox>
+                                        <TextField fx:id="txtId" promptText="ID (CAB-TER-0014)" />
+                                        <TextField fx:id="txtNombre" promptText="Nombre" />
+                                        <TextField fx:id="txtEdad" promptText="Edad" />
+                                        <TextField fx:id="txtPeso" promptText="Peso (kg)" />
+                                        <DatePicker fx:id="dpIngreso" maxWidth="Infinity" promptText="Fecha de ingreso" />
+                                        <TextField fx:id="txtSalud" promptText="Estado de salud" />
+                                        <ComboBox fx:id="cbCuidador" maxWidth="Infinity" promptText="Cuidador asignado" />
+                                        <HBox spacing="8">
+                                            <Button onAction="#guardarCaballo" style="-fx-background-color: #b83d72; -fx-text-fill: white; -fx-background-radius: 20;" text="Guardar" />
+                                            <Button onAction="#actualizarCaballo" style="-fx-background-color: #179a37; -fx-text-fill: white; -fx-background-radius: 20;" text="Actualizar" />
+                                            <Button onAction="#eliminarCaballo" style="-fx-background-color: #137a2b; -fx-text-fill: white; -fx-background-radius: 20;" text="Eliminar" />
+                                        </HBox>
+                                    </VBox>
+                                </ScrollPane>
+                            </left>
+                            <center>
+                                <StackPane style="-fx-padding: 12 12 12 0;">
+                                    <TableView fx:id="tablaCaballos" style="-fx-base: #4ccd4c; -fx-accent: #b83d72;">
+                                        <columns>
+                                            <TableColumn fx:id="colId" prefWidth="140" text="ID" />
+                                            <TableColumn fx:id="colNombre" prefWidth="150" text="Nombre" />
+                                            <TableColumn fx:id="colTipo" prefWidth="140" text="Tipo" />
+                                            <TableColumn fx:id="colCosto" prefWidth="140" text="Costo mensual" />
+                                        </columns>
+                                        <placeholder>
+                                            <Label text="Aún no hay caballos" />
+                                        </placeholder>
+                                    </TableView>
+                                </StackPane>
+                            </center>
+                        </BorderPane>
+                    </content>
+                </Tab>
+
+                <Tab text="Cuidadores">
+                    <content>
+                        <BorderPane style="-fx-background-color: #fceaf1;">
+                            <left>
+                                <ScrollPane fitToWidth="true" prefWidth="330" style="-fx-background: #fceaf1; -fx-background-color: transparent; -fx-padding: 12;">
+                                    <VBox spacing="8" style="-fx-background-color: #4ccd4c; -fx-background-radius: 18; -fx-padding: 16;">
+                                        <Label style="-fx-font-family: 'Gabriola'; -fx-font-size: 30px;" text="Nuevo cuidador" />
+                                        <TextField fx:id="txtRut" promptText="RUT / ID" />
+                                        <TextField fx:id="txtNombreCuidador" promptText="Nombre completo" />
+                                        <TextField fx:id="txtTelefono" promptText="Teléfono de contacto" />
+                                        <ComboBox fx:id="cbEspecialidad" maxWidth="Infinity" promptText="Especialidad">
+                                            <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                    <String fx:value="Veterinaria" />
+                                                    <String fx:value="Rehabilitación" />
+                                                    <String fx:value="Manejo general" />
+                                                </FXCollections>
+                                            </items>
+                                        </ComboBox>
+                                        <ComboBox fx:id="cbTurno" maxWidth="Infinity" promptText="Turno asignado">
+                                            <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                    <String fx:value="Mañana" />
+                                                    <String fx:value="Tarde" />
+                                                    <String fx:value="Noche" />
+                                                </FXCollections>
+                                            </items>
+                                        </ComboBox>
+                                        <HBox spacing="8">
+                                            <Button onAction="#guardarCuidador" style="-fx-background-color: #b83d72; -fx-text-fill: white; -fx-background-radius: 20;" text="Guardar" />
+                                            <Button onAction="#actualizarCuidador" style="-fx-background-color: #137a2b; -fx-text-fill: white; -fx-background-radius: 20;" text="Actualizar" />
+                                            <Button onAction="#eliminarCuidador" style="-fx-background-color: #137a2b; -fx-text-fill: white; -fx-background-radius: 20;" text="Eliminar" />
+                                        </HBox>
+                                    </VBox>
+                                </ScrollPane>
+                            </left>
+                            <center>
+                                <StackPane style="-fx-padding: 12 12 12 0;">
+                                    <TableView fx:id="tablaCuidadores" style="-fx-base: #4ccd4c; -fx-accent: #b83d72;">
+                                        <columns>
+                                            <TableColumn fx:id="colRut" prefWidth="120" text="RUT" />
+                                            <TableColumn fx:id="colNombreCuidador" prefWidth="170" text="Nombre" />
+                                            <TableColumn fx:id="colTelefono" prefWidth="110" text="Teléfono" />
+                                            <TableColumn fx:id="colEspecialidad" prefWidth="120" text="Especialidad" />
+                                            <TableColumn fx:id="colTurno" prefWidth="90" text="Turno" />
+                                        </columns>
+                                        <placeholder>
+                                            <Label text="Aún no hay cuidadores" />
+                                        </placeholder>
+                                    </TableView>
+                                </StackPane>
+                            </center>
+                        </BorderPane>
+                    </content>
+                </Tab>
+
+            </tabs>
+        </TabPane>
     </center>
 </BorderPane>

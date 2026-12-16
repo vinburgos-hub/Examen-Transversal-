@@ -8,6 +8,8 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 
+import java.time.LocalDate;
+
 public class CaballoController {
 
     public Label mensaje;
@@ -169,7 +171,7 @@ public class CaballoController {
             c.setEstado("En cuarentena");
             c.setCuidador(cuidador);
             repository.guardar(c);
-            tablaCaballos.getItems().setAll(git purepository.listar());
+            tablaCaballos.getItems().setAll(git_purepository.listar());
             limpiarFormulario();
 
         } catch (NumberFormatException ex) {
@@ -182,6 +184,55 @@ public class CaballoController {
 
     @FXML
     public void actualizarCaballo() {
+        try {
+            Caballo_Retirado c = tablaCaballos.getSelectionModel().getSelectedItem();
+            if (c == null) {
+                mostrarMensaje("Debe seleccionar un caballo de la tabla");
+                return;
+            }
+            if (txtNombre.getText().isEmpty() || txtSalud.getText().isEmpty()) {
+                mostrarMensaje("Debe ingresar el nombre y el estado de salud");
+                return;
+            }
+            if (dpIngreso.getValue() == null) {
+                mostrarMensaje("Debe seleccionar la fecha de ingreso");
+                return;
+            }
+            if (cbCuidador.getValue() == null) {
+                mostrarMensaje("Debe seleccionar un cuidador");
+                return;
+            }
+
+            int edad = Integer.parseInt(txtEdad.getText());
+            double peso = Double.parseDouble(txtPeso.getText());
+            Cuidador cuidador = cbCuidador.getValue();
+
+            if (edad < 0 || peso <= 0) {
+                mostrarMensaje("La edad y el peso deben ser mayores a cero");
+                return;
+            }
+            if (!cuidador.getRut().equals(c.getCuidador().getRut())
+                    && repository.contarPorCuidador(cuidador.getRut()) >= 4) {
+                mostrarMensaje("Ese cuidador ya tiene 4 caballos");
+                return;
+            }
+
+            c.setNombre(txtNombre.getText());
+            c.setEdad(edad);
+            c.setPeso(peso);
+            c.setFechaIngreso(dpIngreso.getValue());
+            c.setSalud(txtSalud.getText());
+            c.setCuidador(cuidador);
+
+            repository.actualizar(c);
+            cargarTablas();
+            limpiarFormulario();
+
+        } catch (NumberFormatException ex) {
+            mostrarMensaje("Debe ingresar números válidos en edad y peso");
+        } catch (Exception ex) {
+            mostrarMensaje(ex.getMessage());
+        }
     }
 
     @FXML
