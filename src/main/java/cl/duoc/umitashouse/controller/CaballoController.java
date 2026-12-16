@@ -160,6 +160,7 @@ public class CaballoController {
     public void guardarCuidador() {
     }
 
+
     @FXML
     public void actualizarCuidador() {
     }
@@ -172,5 +173,17 @@ public class CaballoController {
         Alert alerta = new Alert(Alert.AlertType.WARNING);
         alerta.setContentText(mensaje);
         alerta.show();
+    }
+    private void limpiarFormulario() {
+        cbTipo.setValue(null);
+        cbDocilidad.setValue(null);
+        cbHoras.setValue(null);
+        cbCuidador.setValue(null);
+        dpIngreso.setValue(null);
+        txtId.clear();
+        txtNombre.clear();
+        txtEdad.clear();
+        txtPeso.clear();
+        txtSalud.clear();
     }
 }
