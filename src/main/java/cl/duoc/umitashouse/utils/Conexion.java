@@ -8,7 +8,7 @@ public class Conexion {
 
     public Conexion() {
         try {
-            String url = "jdbc:mysql://localhost:3306/empresa_transporte";
+            String url = "jdbc:mysql://localhost:3306/umitas_house";
             String user ="root";
             String pass = "";
             cone = DriverManager.getConnection(url,user,pass);
