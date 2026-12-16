@@ -1,46 +1,40 @@
-CREATE DATABASE umitas_house;
-
+-- Instalación nueva. Si ya existe la tabla original, usar actualizar_base.sql.
+CREATE DATABASE IF NOT EXISTS umitas_house CHARACTER SET utf8mb4;
 USE umitas_house;
 
-CREATE TABLE umitas_house.caballo_retirado(
-        id_caballo INT AUTO_INCREMENT PRIMARY KEY,
-        codigo_caballo VARCHAR(12) NOT NULL UNIQUE, -- Formato: CAB-[TIPO]-[4 DÍGITOS]
-        nombre VARCHAR(100) NOT NULL,
-        edad_anios INT NOT NULL,
-        peso_kg DECIMAL(6,2) NOT NULL,
-        fecha_ingreso DATE NOT NULL,
-        estado_salud VARCHAR(100) NOT NULL,
-        estado_establo VARCHAR(30) NOT NULL, -- En cuarentena, Activo en el establo, En tratamiento, Dado de baja
-        tipo VARCHAR(20) NOT NULL, -- TERAPIA, CRIA, RETIRO_PASIVO
+CREATE TABLE IF NOT EXISTS cuidador (
+                                        rut VARCHAR(15) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20) NOT NULL,
+    especialidad VARCHAR(40) NOT NULL,
+    turno VARCHAR(15) NOT NULL
+    );
 
-    -- Datos propios: Caballo de Terapia (Equinoterapia)
-        nivel_docilidad VARCHAR(20) NULL, -- Alto, Muy Alto
-        horas_max_sesion INT NULL, -- Rango: 1 a 4
-
-    -- Datos propios: Caballo de Cría
-        pedigri_certificado VARCHAR(20) NULL, -- Grado 1, Grado 2, Nacional
-        numero_crias INT NULL, -- Rango: 0 a 15
-
-    -- Datos propios: Caballo de Retiro Pasivo
-        nivel_movilidad VARCHAR(20) NULL, -- Normal, Asistida, Reducida
-        requiere_medicacion BOOLEAN NULL -- TRUE (Sí), FALSE (No)
+CREATE TABLE caballo_retirado (
+                                  id_caballo INT AUTO_INCREMENT PRIMARY KEY,
+                                  codigo_caballo VARCHAR(12) NOT NULL UNIQUE,
+                                  nombre VARCHAR(100) NOT NULL,
+                                  edad_anios INT NOT NULL,
+                                  peso_kg DECIMAL(6,2) NOT NULL,
+                                  fecha_ingreso DATE NOT NULL,
+                                  estado_salud VARCHAR(100) NOT NULL,
+                                  estado_establo VARCHAR(30) NOT NULL,
+                                  tipo VARCHAR(20) NOT NULL,
+                                  nivel_docilidad VARCHAR(20),
+                                  horas_max_sesion INT,
+                                  pedigri_certificado VARCHAR(20),
+                                  numero_crias INT,
+                                  nivel_movilidad VARCHAR(20),
+                                  requiere_medicacion BOOLEAN,
+                                  rut_cuidador VARCHAR(15) NOT NULL,
+                                  FOREIGN KEY (rut_cuidador) REFERENCES cuidador(rut)
 );
 
--- Ejemplo 1: Caballo de Terapia (los campos de Cría y Retiro Pasivo quedan en NULL)
-INSERT INTO umitas_house.caballo_retirado VALUES(
-        NULL,
-        'CAB-TER-0014',
-        'Relámpago',
-        12,
-        480.50,
-        '2026-01-15',
-        'Óptimo',
-        'Activo en el establo',
-        'TERAPIA',
-        'Muy Alto',
-        3,
-        NULL,
-        NULL,
-        NULL,
-        NULL
-);
+INSERT INTO cuidador (rut, nombre, telefono, especialidad, turno)
+VALUES ('DEMO-1', 'Luz Ríos', '900000000', 'Rehabilitación', 'Mañana');
+
+INSERT INTO caballo_retirado
+(codigo_caballo, nombre, edad_anios, peso_kg, fecha_ingreso, estado_salud,
+ estado_establo, tipo, nivel_docilidad, horas_max_sesion, rut_cuidador)
+VALUES ('CAB-TER-0014', 'Relámpago', 12, 480.50, '2026-01-15', 'Óptimo',
+        'Activo en el establo', 'TERAPIA', 'Muy Alto', 3, 'DEMO-1');
