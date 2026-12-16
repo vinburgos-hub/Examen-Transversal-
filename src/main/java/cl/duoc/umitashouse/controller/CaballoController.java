@@ -1,6 +1,7 @@
 package cl.duoc.umitashouse.controller;
 
 import cl.duoc.umitashouse.model.Caballo_Retirado;
+import cl.duoc.umitashouse.model.Caballo_Terapia;
 import cl.duoc.umitashouse.model.Cuidador;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
