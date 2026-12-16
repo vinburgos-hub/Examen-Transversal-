@@ -1,111 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.umitashouse.controller.CaballoController"
-            stylesheets="@umitas.css">
+<BorderPane stylesheets="@umitas.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.umitashouse.controller.CaballoController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="18" styleClass="cabecera">
             <ImageView fitHeight="68" fitWidth="100" preserveRatio="true">
-                <image><Image url="@caballo.jpg"/></image>
+                <image><Image url="@caballo.jpg" /></image>
             </ImageView>
             <VBox alignment="CENTER_LEFT">
-                <Label text="Umitas House" styleClass="titulo"/>
-                <Label text="Hogar de caballos retirados"/>
+                <Label styleClass="titulo" text="Umitas House" />
+                <Label text="Hogar de caballos retirados" />
             </VBox>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="mensaje" maxWidth="440" wrapText="true" text="Elige una ficha para comenzar."/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="mensaje" maxWidth="440" text="Elige una ficha para comenzar." wrapText="true" />
         </HBox>
     </top>
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
             <Tab text="Caballos">
                 <BorderPane styleClass="panel">
-                    <left>
-                        <ScrollPane fitToWidth="true" prefWidth="330" hbarPolicy="NEVER">
-                            <VBox styleClass="ficha" spacing="8">
-                                <Label text="Ficha del caballo" styleClass="subtitulo"/>
-                                <ComboBox fx:id="cbTipo" promptText="Tipo de retiro" maxWidth="Infinity"/>
-                                <TextField fx:id="txtId" promptText="Código del caballo"/>
-                                <TextField fx:id="txtNombre" promptText="Nombre"/>
-                                <HBox spacing="8">
-                                    <TextField fx:id="txtEdad" promptText="Edad (años)"/>
-                                    <TextField fx:id="txtPeso" promptText="Peso (kg)"/>
-                                </HBox>
-                                <DatePicker fx:id="dpIngreso" promptText="Fecha de ingreso" editable="false" maxWidth="Infinity"/>
-                                <TextField fx:id="txtSalud" promptText="Estado de salud"/>
-                                <ComboBox fx:id="cbEstado" maxWidth="Infinity" promptText="Estado en el establo"/>
-                                <ComboBox fx:id="cbCuidador" maxWidth="Infinity" promptText="Cuidador asignado"/>
-                                <VBox fx:id="terapia" spacing="6">
-                                    <Label text="Docilidad y horas diarias"/>
-                                    <ComboBox fx:id="cbDocilidad" maxWidth="Infinity" promptText="Docilidad"/>
-                                    <ComboBox fx:id="cbHoras" maxWidth="Infinity" promptText="Horas por día"/>
-                                </VBox>
-                                <VBox fx:id="cria" spacing="6">
-                                    <Label text="Pedigrí y crías registradas"/>
-                                    <ComboBox fx:id="cbPedigri" maxWidth="Infinity" promptText="Pedigrí certificado"/>
-                                    <ComboBox fx:id="cbCrias" maxWidth="Infinity" promptText="Número de crías"/>
-                                </VBox>
-                                <VBox fx:id="pasivo" spacing="6">
-                                    <Label text="Movilidad y cuidados"/>
-                                    <ComboBox fx:id="cbMovilidad" maxWidth="Infinity" promptText="Nivel de movilidad"/>
-                                    <CheckBox fx:id="chkMedicacion" text="Requiere medicación"/>
-                                </VBox>
-                                <HBox spacing="6">
-                                    <Button text="Guardar" onAction="#guardarCaballo"/>
-                                    <Button text="Actualizar" onAction="#actualizarCaballo"/>
-                                    <Button text="Eliminar" onAction="#eliminarCaballo" styleClass="eliminar"/>
-                                </HBox>
-                                <Button text="Limpiar ficha" onAction="#limpiarCaballo" styleClass="limpiar" maxWidth="Infinity"/>
-                            </VBox>
-                        </ScrollPane>
-                    </left>
                     <center>
                         <TableView fx:id="tablaCaballos">
                             <columns>
-                                <TableColumn fx:id="colId" prefWidth="130" text="Código"/>
-                                <TableColumn fx:id="colNombre" prefWidth="110" text="Nombre"/>
-                                <TableColumn fx:id="colTipo" prefWidth="130" text="Tipo"/>
-                                <TableColumn fx:id="colCuidador" prefWidth="175" text="Cuidador"/>
-                                <TableColumn fx:id="colCosto" prefWidth="130" text="Costo mensual"/>
+                                <TableColumn fx:id="colId" prefWidth="130" text="Código" />
+                                <TableColumn fx:id="colNombre" prefWidth="110" text="Nombre" />
+                                <TableColumn fx:id="colTipo" prefWidth="130" text="Tipo" />
+                                <TableColumn fx:id="colCuidador" prefWidth="175" text="Cuidador" />
+                                <TableColumn fx:id="colCosto" prefWidth="130" text="Costo mensual" />
                             </columns>
-                            <placeholder><Label text="Aún no hay caballos"/></placeholder>
+                            <placeholder><Label text="Aún no hay caballos" /></placeholder>
                         </TableView>
                     </center>
+               <top>
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="330" BorderPane.alignment="CENTER">
+                            <VBox spacing="8" styleClass="ficha">
+                                <Label styleClass="subtitulo" text="Ficha del caballo" />
+                                <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Tipo de retiro" />
+                                <TextField fx:id="txtId" promptText="Código del caballo" />
+                                <TextField fx:id="txtNombre" promptText="Nombre" />
+                                <HBox spacing="8">
+                                    <TextField fx:id="txtEdad" promptText="Edad (años)" />
+                                    <TextField fx:id="txtPeso" promptText="Peso (kg)" />
+                                </HBox>
+                                <DatePicker fx:id="dpIngreso" editable="false" maxWidth="Infinity" promptText="Fecha de ingreso" />
+                                <TextField fx:id="txtSalud" promptText="Estado de salud" />
+                                <ComboBox fx:id="cbEstado" maxWidth="Infinity" promptText="Estado en el establo" />
+                                <ComboBox fx:id="cbCuidador" maxWidth="Infinity" promptText="Cuidador asignado" />
+                                <VBox fx:id="terapia" spacing="6">
+                                    <Label text="Docilidad y horas diarias" />
+                                    <ComboBox fx:id="cbDocilidad" maxWidth="Infinity" promptText="Docilidad" />
+                                    <ComboBox fx:id="cbHoras" maxWidth="Infinity" promptText="Horas por día" />
+                                </VBox>
+                                <VBox fx:id="cria" spacing="6">
+                                    <Label text="Pedigrí y crías registradas" />
+                                    <ComboBox fx:id="cbPedigri" maxWidth="Infinity" promptText="Pedigrí certificado" />
+                                    <ComboBox fx:id="cbCrias" maxWidth="Infinity" promptText="Número de crías" />
+                                </VBox>
+                                <VBox fx:id="pasivo" spacing="6">
+                                    <Label text="Movilidad y cuidados" />
+                                    <ComboBox fx:id="cbMovilidad" maxWidth="Infinity" promptText="Nivel de movilidad" />
+                                    <CheckBox fx:id="chkMedicacion" text="Requiere medicación" />
+                                </VBox>
+                                <HBox spacing="6">
+                                    <Button onAction="#guardarCaballo" text="Guardar" />
+                                    <Button onAction="#actualizarCaballo" text="Actualizar" />
+                                    <Button onAction="#eliminarCaballo" styleClass="eliminar" text="Eliminar" />
+                                </HBox>
+                                <Button maxWidth="Infinity" onAction="#limpiarCaballo" styleClass="limpiar" text="Limpiar ficha" />
+                            </VBox>
+                        </ScrollPane>
+               </top>
                 </BorderPane>
             </Tab>
             <Tab text="Cuidadores">
                 <BorderPane styleClass="panel">
                     <left>
-                        <ScrollPane fitToWidth="true" prefWidth="330" hbarPolicy="NEVER">
-                            <VBox styleClass="ficha" spacing="8">
-                                <Label text="Ficha del cuidador" styleClass="subtitulo"/>
-                                <TextField fx:id="txtRut" promptText="RUT / ID"/>
-                                <TextField fx:id="txtNombreCuidador" promptText="Nombre completo"/>
-                                <TextField fx:id="txtTelefono" promptText="Teléfono de contacto"/>
-                                <ComboBox fx:id="cbEspecialidad" maxWidth="Infinity" promptText="Especialidad"/>
-                                <ComboBox fx:id="cbTurno" maxWidth="Infinity" promptText="Turno asignado"/>
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="330">
+                            <VBox spacing="8" styleClass="ficha">
+                                <Label styleClass="subtitulo" text="Ficha del cuidador" />
+                                <TextField fx:id="txtRut" promptText="RUT / ID" />
+                                <TextField fx:id="txtNombreCuidador" promptText="Nombre completo" />
+                                <TextField fx:id="txtTelefono" promptText="Teléfono de contacto" />
+                                <ComboBox fx:id="cbEspecialidad" maxWidth="Infinity" promptText="Especialidad" />
+                                <ComboBox fx:id="cbTurno" maxWidth="Infinity" promptText="Turno asignado" />
                                 <HBox spacing="6">
-                                    <Button text="Guardar" onAction="#guardarCuidador"/>
-                                    <Button text="Actualizar" onAction="#actualizarCuidador"/>
-                                    <Button text="Eliminar" onAction="#eliminarCuidador" styleClass="eliminar"/>
+                                    <Button onAction="#guardarCuidador" text="Guardar" />
+                                    <Button onAction="#actualizarCuidador" text="Actualizar" />
+                                    <Button onAction="#eliminarCuidador" styleClass="eliminar" text="Eliminar" />
                                 </HBox>
-                                <Button text="Limpiar ficha" onAction="#limpiarCuidador" styleClass="limpiar" maxWidth="Infinity"/>
+                                <Button maxWidth="Infinity" onAction="#limpiarCuidador" styleClass="limpiar" text="Limpiar ficha" />
                             </VBox>
                         </ScrollPane>
                     </left>
                     <center>
                         <TableView fx:id="tablaCuidadores">
                             <columns>
-                                <TableColumn fx:id="colRut" prefWidth="120" text="RUT / ID"/>
-                                <TableColumn fx:id="colNombreCuidador" prefWidth="180" text="Nombre"/>
-                                <TableColumn fx:id="colTelefono" prefWidth="135" text="Teléfono"/>
-                                <TableColumn fx:id="colEspecialidad" prefWidth="150" text="Especialidad"/>
-                                <TableColumn fx:id="colTurno" prefWidth="95" text="Turno"/>
+                                <TableColumn fx:id="colRut" prefWidth="120" text="RUT / ID" />
+                                <TableColumn fx:id="colNombreCuidador" prefWidth="180" text="Nombre" />
+                                <TableColumn fx:id="colTelefono" prefWidth="135" text="Teléfono" />
+                                <TableColumn fx:id="colEspecialidad" prefWidth="150" text="Especialidad" />
+                                <TableColumn fx:id="colTurno" prefWidth="95" text="Turno" />
                             </columns>
-                            <placeholder><Label text="Aún no hay cuidadores"/></placeholder>
+                            <placeholder><Label text="Aún no hay cuidadores" /></placeholder>
                         </TableView>
                     </center>
                 </BorderPane>
